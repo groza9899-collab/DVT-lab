@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mental Health in the Tech Industry | Interactive Analysis Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+</head>
+<body>
+
+    <!-- ===== HEADER ===== -->
+    <header class="header">
+        <div class="header-content">
+            <div class="header-left">
+                <div>
+                    <h1>Mental Health in the Tech Industry</h1>
+                    <p>OSMI Survey 2014 · 1,259 Respondents · 50+ Countries · Interactive Analysis Dashboard</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== KPI CARDS ===== -->
+    <!-- Each card tells ONE clear story with a progress bar for visual weight -->
+    <section class="kpi-section">
+
+        <!-- KPI 1: Core finding — how many sought treatment -->
+        <div class="kpi-card kpi-purple">
+            <div class="kpi-top">
+                <span class="kpi-trend kpi-trend-up">↑ Awareness Growing</span>
+            </div>
+            <div class="kpi-value" data-target="49.4" data-unit="%">0%</div>
+            <div class="kpi-label">Sought Mental Health Treatment</div>
+            <div class="kpi-sub">Nearly 1 in 2 tech workers sought help</div>
+            <div class="kpi-bar-wrap"><div class="kpi-bar kpi-bar-purple" data-width="49.4"></div></div>
+        </div>
+
+        <!-- KPI 2: Family history — biggest risk factor in the dataset -->
+        <div class="kpi-card kpi-teal">
+            <div class="kpi-top">
+                <span class="kpi-trend kpi-trend-bad">⚠ Biggest Risk Factor</span>
+            </div>
+            <div class="kpi-value" data-target="70.7" data-unit="%">0%</div>
+            <div class="kpi-label">Treatment Rate w/ Family History</div>
+            <div class="kpi-sub">vs only 35.2% without family history</div>
+            <div class="kpi-bar-wrap"><div class="kpi-bar kpi-bar-teal" data-width="70.7"></div></div>
+        </div>
+
+        <!-- KPI 3: Work impact — 65% affected, not just 32% -->
+        <div class="kpi-card kpi-amber">
+            <div class="kpi-top">
+                <span class="kpi-trend kpi-trend-bad">↑ Productivity at Risk</span>
+            </div>
+            <div class="kpi-value" data-target="65.0" data-unit="%">0%</div>
+            <div class="kpi-label">Work Interference Reported</div>
+            <div class="kpi-sub">Sometimes, Often, or Always affected</div>
+            <div class="kpi-bar-wrap"><div class="kpi-bar kpi-bar-amber" data-width="65"></div></div>
+        </div>
+
+        <!-- KPI 4: Respondents count — shows scale of study -->
+        <div class="kpi-card kpi-blue">
+            <div class="kpi-top">
+                <span class="kpi-trend">Global Study Scale</span>
+            </div>
+            <div class="kpi-value" data-target="1259" data-unit="">0</div>
+            <div class="kpi-label">Tech Workers Surveyed</div>
+            <div class="kpi-sub">Across 50+ countries worldwide</div>
+            <div class="kpi-bar-wrap"><div class="kpi-bar kpi-bar-blue" data-width="82"></div></div>
+        </div>
+
+    </section>
+
+    <!-- ===== ROW 1: Country Bar + Family History Donut ===== -->
+    <div class="two-col-grid">
+        <div class="card" id="country-card">
+            <div class="card-header-row" style="justify-content: space-between; align-items: center; flex-wrap: wrap;">
+                <div>
+                    <h2>Treatment Rate by Country</h2>
+                    <p>% who sought treatment · Top 8 countries · Hover for details</p>
+                </div>
+                <div class="filter-group">
+                    <button class="filter-btn active" id="btn-country-all">Show All</button>
+                    <button class="filter-btn" id="btn-country-above">Above Avg</button>
+                    <button class="filter-btn" id="btn-country-below">Below Avg</button>
+                </div>
+            </div>
+            <div id="country-container"></div>
+        </div>
+        <div class="card" id="pie-card">
+            <div class="card-header-row">
+                <div>
+                    <h2>Family History vs No Family History</h2>
+                    <p>Treatment-seeking rate split by family history of mental illness · The #1 risk factor</p>
+                </div>
+            </div>
+            <div id="pie-container"></div>
+        </div>
+    </div>
+
+    <!-- ===== ROW 2: Gender×Interference + Interference Levels ===== -->
+    <div class="two-col-grid">
+        <div class="card" id="gender-card">
+            <div class="card-header-row">
+                <div>
+                    <h2>Treatment Rate: Gender × Work Interference</h2>
+                    <p>As interference severity rises, treatment-seeking rises for both genders · Female consistently higher</p>
+                </div>
+            </div>
+            <div id="gender-container"></div>
+        </div>
+        <div class="card" id="interference-card">
+            <div class="card-header-row">
+                <div>
+                    <h2>How Often Does MH Affect Work?</h2>
+                    <p>Distribution of work interference levels · 65% report at least "Sometimes" impacted</p>
+                </div>
+            </div>
+            <div id="interference-container"></div>
+        </div>
+    </div>
+
+    <!-- ===== FULL WIDTH: Employer Support ===== -->
+    <div class="card full-card" id="employer-card">
+        <div class="card-header-row">
+            <div>
+                <h2>Employer Mental Health Support — How Low Is It Really?</h2>
+                <p>% of companies saying YES to each support metric · Fewer than 1 in 5 include MH in wellness programs · Hover for full breakdown</p>
+            </div>
+        </div>
+        <div id="employer-container"></div>
+    </div>
+
+    <!-- ===== FULL WIDTH: Heatmap ===== -->
+    <div class="card full-card" id="heatmap-card">
+        <div class="card-header-row" style="justify-content: space-between; align-items: center; flex-wrap: wrap;">
+            <div>
+                <h2>Employer Support by Country — Where Are Workers Best Protected?</h2>
+                <p>Heatmap: each cell = % saying YES · Darker = better support · Hover cells for values</p>
+            </div>
+            <div class="filter-group">
+                <label for="heatmap-country-select" style="font-size: 0.72rem; color: var(--muted); margin-right: 8px;">Highlight Country:</label>
+                <select id="heatmap-country-select" class="filter-select">
+                    <option value="All">Show All</option>
+                    <option value="United States">United States</option>
+                    <option value="United Kingdom">United Kingdom</option>
+                    <option value="Canada">Canada</option>
+                    <option value="Germany">Germany</option>
+                    <option value="Netherlands">Netherlands</option>
+                    <option value="Australia">Australia</option>
+                    <option value="Ireland">Ireland</option>
+                    <option value="India">India</option>
+                </select>
+            </div>
+        </div>
+        <div id="heatmap-container"></div>
+    </div>
+
+    <!-- Tooltip -->
+    <div id="tooltip" class="tooltip hidden"></div>
+
+    <footer class="footer">
+        <p>Data source: <strong>Open Sourcing Mental Illness (OSMI) Tech Worker Survey 2014</strong> · 1,259 responses · Built with D3.js v7</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
